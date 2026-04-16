@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rennes Traffic Monitoring</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}?v=8">
+</head>
+<body>
+
+<header class="hero">
+    <div class="container">
+        <h1>Surveillance du trafic routier – Rennes Métropole</h1>
+        <p>Version FastAPI instrumentée pour la Story 4 : monitoring, logging et débogage.</p>
+    </div>
+</header>
+
+<main class="container">
+    <section class="dashboard-grid">
+
+        <!-- 🔹 Bloc prédiction -->
+        <article class="card">
+            <h2>Prédiction</h2>
+
+            <form action="/predict" method="post" class="prediction-form">
+                <label for="hour">Choisissez une heure</label>
+
+                <select id="hour" name="hour">
+                    {% for hour in hours %}
+                        <option value="{{ hour }}"
+                            {% if hour == selected_hour %}selected{% endif %}>
+                            {{ hour }}h
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit">Lancer la prédiction</button>
+            </form>
+
+            {% if text_pred %}
+            <div class="result-block">
+                <h3>Résultat</h3>
+                <span class="badge {{ color_pred }}">{{ text_pred }}</span>
+            </div>
+            {% endif %}
+
+            {% if prediction_details %}
+            <div class="details-block">
+                <h3>Détails</h3>
+                <pre>{{ prediction_details }}</pre>
+            </div>
+            {% endif %}
+
+            <div class="monitoring-block">
+                <h3>Monitoring</h3>
+                <div class="links">
+                    <a href="/health" target="_blank">/health</a>
+                    <a href="/stats" target="_blank">/stats</a>
+                    <a href="/metrics" target="_blank">/metrics</a>
+                    <a href="/api/traffic" target="_blank">/api/traffic</a>
+                </div>
+            </div>
+        </article>
+
+        <!-- 🔹 Bloc carte -->
+        <article class="card map-card">
+            <h2>Traffic en temps réel</h2>
+
+            <div class="map-container">
+                {{ graph_html | safe }}
+            </div>
+
+            <!-- (optionnel mais pro) -->
+            {% if selected_hour is not none %}
+            <p class="map-info">
+                Données affichées pour l’heure : <strong>{{ selected_hour }}h</strong>
+            </p>
+            {% endif %}
+        </article>
+
+    </section>
+</main>
+
+</body>
+</html>

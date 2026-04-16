@@ -1,0 +1,30 @@
+[
+  {
+    "datetime": "2026-04-16T08:00:00+02:00",
+    "trafficStatus": "freeFlow",
+    "averageVehicleSpeed": 42,
+    "travelTime": 90,
+    "geo_point_2d": {"lat": 48.1173, "lon": -1.6778}
+  },
+  {
+    "datetime": "2026-04-16T08:00:00+02:00",
+    "trafficStatus": "heavy",
+    "averageVehicleSpeed": 23,
+    "travelTime": 180,
+    "geo_point_2d": {"lat": 48.1115, "lon": -1.6802}
+  },
+  {
+    "datetime": "2026-04-16T08:00:00+02:00",
+    "trafficStatus": "congested",
+    "averageVehicleSpeed": 11,
+    "travelTime": 260,
+    "geo_point_2d": {"lat": 48.1205, "lon": -1.6590}
+  },
+  {
+    "datetime": "2026-04-16T08:00:00+02:00",
+    "trafficStatus": "freeFlow",
+    "averageVehicleSpeed": 39,
+    "travelTime": 100,
+    "geo_point_2d": {"lat": 48.1079, "lon": -1.6904}
+  }
+]
